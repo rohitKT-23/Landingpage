@@ -80,7 +80,7 @@
     }
 }
 
-/* Subtle orange accent lines */
+/* Enhanced orange accent lines */
 .accent-line {
     position: absolute;
     height: 1px;
@@ -93,6 +93,7 @@
         transparent 100%
     );
     animation: accentFlow 8s ease-in-out infinite, fadeIn 1s ease-out 2s both;
+    box-shadow: 0 0 10px rgba(255, 107, 53, 0.3);
 }
 
 .accent-line-1 {
@@ -137,7 +138,7 @@
     }
 }
 
-/* Minimal ambient particles */
+/* Enhanced ambient particles */
 .ambient-particle {
     position: absolute;
     width: 3px;
@@ -146,6 +147,13 @@
     border-radius: 50%;
     animation: particleFloat 15s ease-in-out infinite, fadeInScale 1s ease-out 1.5s both;
     box-shadow: 0 0 10px rgba(255, 107, 53, 0.4);
+    transition: all 0.3s ease;
+}
+
+.ambient-particle:hover {
+    transform: scale(3);
+    box-shadow: 0 0 20px rgba(255, 107, 53, 0.8);
+    background: rgba(255, 107, 53, 1);
 }
 
 .ambient-particle:nth-child(4) {
@@ -196,7 +204,7 @@
     }
 }
 
-/* Subtle network glow - reduced */
+/* Enhanced network glow */
 .network-glow {
     position: absolute;
     bottom: 0;
@@ -224,7 +232,7 @@
     }
 }
 
-/* Cursor-following subtle overlay */
+/* Enhanced cursor-following subtle overlay */
 .cursor-gradient-overlay {
     position: absolute;
     top: 0;
@@ -233,6 +241,110 @@
     height: 100%;
     transition: all 0.3s ease;
     opacity: 0.7;
+}
+
+/* New floating geometric shapes */
+.geometric-shape {
+    position: absolute;
+    opacity: 0.1;
+    animation: geometricFloat 20s ease-in-out infinite;
+}
+
+.shape-1 {
+    top: 10%;
+    left: 10%;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 107, 53, 0.3);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    animation-delay: 0s;
+}
+
+.shape-2 {
+    top: 30%;
+    right: 15%;
+    width: 15px;
+    height: 15px;
+    background: rgba(255, 140, 66, 0.3);
+    border-radius: 50%;
+    animation-delay: 5s;
+}
+
+.shape-3 {
+    bottom: 30%;
+    left: 20%;
+    width: 25px;
+    height: 25px;
+    background: rgba(255, 107, 53, 0.2);
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    animation-delay: 10s;
+}
+
+@keyframes geometricFloat {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+        opacity: 0.1;
+    }
+    25% {
+        transform: translateY(-20px) rotate(90deg) scale(1.2);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translateY(-10px) rotate(180deg) scale(0.8);
+        opacity: 0.2;
+    }
+    75% {
+        transform: translateY(-30px) rotate(270deg) scale(1.1);
+        opacity: 0.4;
+    }
+}
+
+/* Enhanced energy field effect */
+.energy-field {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200px;
+    height: 200px;
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(255, 107, 53, 0.1);
+    border-radius: 50%;
+    animation: energyPulse 6s ease-in-out infinite;
+}
+
+.energy-field::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border: 1px solid rgba(255, 107, 53, 0.2);
+    border-radius: 50%;
+    animation: energyPulse 6s ease-in-out infinite 1s;
+}
+
+.energy-field::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: -4px;
+    right: -4px;
+    bottom: -4px;
+    border: 1px solid rgba(255, 107, 53, 0.1);
+    border-radius: 50%;
+    animation: energyPulse 6s ease-in-out infinite 2s;
+}
+
+@keyframes energyPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 0.8;
+    }
 }
 
 .cta-bottom-container {
@@ -287,6 +399,15 @@
     .cursor-gradient-overlay {
         opacity: 0.5;
     }
+
+    .geometric-shape {
+        display: none;
+    }
+
+    .energy-field {
+        width: 150px;
+        height: 150px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -300,5 +421,10 @@
 
     .accent-line {
         display: none;
+    }
+
+    .energy-field {
+        width: 100px;
+        height: 100px;
     }
 }
