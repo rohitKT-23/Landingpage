@@ -23,7 +23,7 @@ const Hero = () => {
 
           <div className="hero-buttons">
             <button className="apply-beta-btn">Request a Demo</button>
-            <button className="learn-more-btn">See How It Works</button>
+            <button className="learn-more-btn">How It Works</button>
           </div>
         </div>
       </div>

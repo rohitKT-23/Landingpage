@@ -3,10 +3,11 @@
     bottom: 0;
     left: 0;
     width: 100%;
-    height: 50vh;
-    z-index: 10;
+    height: 38vh; /* lower to reduce overlap with hero */
+    z-index: 5; /* keep behind hero content */
     pointer-events: none;
     overflow: hidden;
+    animation: fadeInUp 1.5s ease-out 2.4s both;
 }
 
 .network-lines {
@@ -16,13 +17,13 @@
     width: 100%;
     height: 100%;
     z-index: 1;
-    opacity: 0.8;
+    opacity: 0.9;
 }
 
 .network-lines line {
     stroke-dasharray: 6, 8;
-    animation: dash 6s linear infinite;
-    filter: drop-shadow(0 0 4px rgba(255, 102, 0, 0.6));
+    animation: dash 8s linear infinite;
+    filter: drop-shadow(0 0 6px rgba(255, 102, 0, 0.8));
 }
 
 @keyframes dash {
@@ -36,9 +37,9 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.3rem;
+    gap: 0.4rem;
     z-index: 2;
-    animation: nodeFloat 4s ease-in-out infinite;
+    animation: nodeFloat 4s ease-in-out infinite, fadeInScale 0.8s ease-out 3s both;
 }
 
 .node:nth-child(2) {
@@ -66,18 +67,18 @@
         transform: translateY(0px);
     }
     50% {
-        transform: translateY(-8px);
+        transform: translateY(-10px);
     }
 }
 
 .node-dot {
-    width: 12px;
-    height: 12px;
+    width: 14px;
+    height: 14px;
     border-radius: 50%;
     background: #ff6600;
     box-shadow:
-        0 0 15px rgba(255, 102, 0, 1),
-        0 0 30px rgba(255, 102, 0, 0.5);
+        0 0 20px rgba(255, 102, 0, 1),
+        0 0 40px rgba(255, 102, 0, 0.6);
     animation: nodePulse 3s ease-in-out infinite;
     position: relative;
 }
@@ -88,8 +89,8 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 4px;
-    height: 4px;
+    width: 5px;
+    height: 5px;
     background: #fff;
     border-radius: 50%;
 }
@@ -99,28 +100,41 @@
     100% {
         transform: scale(1);
         box-shadow:
-            0 0 15px rgba(255, 102, 0, 1),
-            0 0 30px rgba(255, 102, 0, 0.5);
+            0 0 20px rgba(255, 102, 0, 1),
+            0 0 40px rgba(255, 102, 0, 0.6);
     }
     50% {
-        transform: scale(1.4);
+        transform: scale(1.5);
         box-shadow:
-            0 0 25px rgba(255, 102, 0, 1),
-            0 0 50px rgba(255, 102, 0, 0.8);
+            0 0 30px rgba(255, 102, 0, 1),
+            0 0 60px rgba(255, 102, 0, 0.9);
     }
 }
 
 .node-label {
-    color: #fff;
     font-size: 0.75rem;
     font-weight: 600;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
     white-space: nowrap;
-    background: rgba(0, 0, 0, 0.7);
-    padding: 0.2rem 0.5rem;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 102, 0, 0.3);
-    backdrop-filter: blur(5px);
+    padding: 0.25rem 0.6rem;
+    border-radius: 10px;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+}
+
+.dark-mode .node-label {
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(255, 102, 0, 0.4);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.light-mode .node-label {
+    color: #2d3748;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 102, 0, 0.5);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
 }
 
 /* Central large logo matching the design exactly */
@@ -250,11 +264,12 @@
 /* Floating geometric elements */
 .floating-element {
     position: absolute;
-    width: 6px;
-    height: 6px;
-    background: rgba(255, 102, 0, 0.6);
+    width: 8px;
+    height: 8px;
+    background: rgba(255, 102, 0, 0.7);
     border-radius: 50%;
-    animation: float 8s ease-in-out infinite;
+    animation: float 10s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(255, 102, 0, 0.5);
 }
 
 .element-1 {
@@ -266,57 +281,57 @@
 .element-2 {
     top: 40%;
     left: 25%;
-    animation-delay: 1s;
+    animation-delay: 1.5s;
 }
 
 .element-3 {
     top: 60%;
     left: 35%;
-    animation-delay: 2s;
+    animation-delay: 3s;
 }
 
 .element-4 {
     top: 30%;
     right: 20%;
-    animation-delay: 3s;
+    animation-delay: 4.5s;
 }
 
 .element-5 {
     top: 50%;
     right: 30%;
-    animation-delay: 4s;
+    animation-delay: 6s;
 }
 
 .element-6 {
     top: 70%;
     right: 15%;
-    animation-delay: 5s;
+    animation-delay: 7.5s;
 }
 
 @keyframes float {
     0%,
     100% {
         transform: translateY(0px) scale(1);
-        opacity: 0.6;
+        opacity: 0.7;
     }
     25% {
-        transform: translateY(-20px) scale(1.2);
+        transform: translateY(-25px) scale(1.3);
         opacity: 1;
     }
     50% {
-        transform: translateY(-10px) scale(0.8);
-        opacity: 0.8;
+        transform: translateY(-15px) scale(0.9);
+        opacity: 0.9;
     }
     75% {
-        transform: translateY(-30px) scale(1.1);
-        opacity: 0.9;
+        transform: translateY(-35px) scale(1.2);
+        opacity: 1;
     }
 }
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
     .network-nodes {
-        height: 40vh;
+        height: 32vh;
     }
 
     .logo-container {
@@ -340,28 +355,33 @@
     }
 
     .node-label {
-        font-size: 0.65rem;
-        padding: 0.15rem 0.4rem;
+        font-size: 0.7rem;
+        padding: 0.2rem 0.5rem;
     }
 
     .node-dot {
-        width: 10px;
-        height: 10px;
+        width: 12px;
+        height: 12px;
     }
 
     .node-dot::before {
-        width: 3px;
-        height: 3px;
+        width: 4px;
+        height: 4px;
     }
 
     .central-logo {
         bottom: 10%;
     }
+
+    .floating-element {
+        width: 6px;
+        height: 6px;
+    }
 }
 
 @media (max-width: 480px) {
     .network-nodes {
-        height: 35vh;
+        height: 28vh;
     }
 
     .logo-container {
@@ -385,7 +405,7 @@
     }
 
     .floating-element {
-        width: 4px;
-        height: 4px;
+        width: 5px;
+        height: 5px;
     }
 }

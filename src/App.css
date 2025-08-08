@@ -1,5 +1,14 @@
-.App {
+/* Loading Screen */
+.loading-screen {
     min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.loading-screen.dark {
     background: linear-gradient(
         135deg,
         #0a0a0a 0%,
@@ -10,8 +19,283 @@
         #1a1a1a 80%,
         #000000 100%
     );
+}
+
+.loading-screen.light {
+    background: linear-gradient(
+        135deg,
+        #f5f5f5 0%,
+        #e8f0f8 15%,
+        #d8e8f5 30%,
+        #e0f0fa 45%,
+        #d6e8f5 60%,
+        #e5f0f8 75%,
+        #f0f5fa 90%,
+        #f5f5f5 100%
+    );
+}
+
+.loading-content {
+    text-align: center;
+    animation: fadeInUp 1s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.loading-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.logo-spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid rgba(255, 102, 0, 0.3);
+    border-top: 3px solid #ff6600;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading-logo .logo-text {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ff6600;
+    text-shadow: 0 0 20px rgba(255, 102, 0, 0.5);
+}
+
+.loading-screen.light .loading-logo .logo-text {
+    color: #ff6600;
+}
+
+.loading-bar {
+    width: 200px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    margin: 0 auto 16px;
+    overflow: hidden;
+}
+
+.loading-screen.light .loading-bar {
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.loading-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #ff6600, #ff8533);
+    border-radius: 2px;
+    animation: loadingProgress 1.5s ease-in-out;
+}
+
+@keyframes loadingProgress {
+    0% { width: 0%; }
+    100% { width: 100%; }
+}
+
+.loading-text {
+    color: #ccc;
+    font-size: 0.9rem;
+    margin: 0;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.loading-screen.light .loading-text {
+    color: #666;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* Main App */
+.App {
+    min-height: 100vh;
     position: relative;
     overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.App.dark-mode {
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%),
+        linear-gradient(
+            135deg,
+            #0a0a0a 0%,
+            #1a1a1a 20%,
+            #2a1a0f 35%,
+            #1a0f0a 50%,
+            #0f0f0f 65%,
+            #1a1a1a 80%,
+            #000000 100%
+        );
+}
+
+.App.light-mode {
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.05) 0%, transparent 50%),
+        linear-gradient(
+            135deg,
+            #f0f0f0 0%,
+            #e8f0f8 15%,
+            #d8e8f5 30%,
+            #e0f0fa 45%,
+            #d6e8f5 60%,
+            #e5f0f8 75%,
+            #f0f5fa 90%,
+            #f0f0f0 100%
+        );
+}
+
+/* Diagonal Line Square Texture Layer */
+.App::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(45deg, transparent 40%, rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.02) 55%, transparent 60%),
+        linear-gradient(-45deg, transparent 40%, rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.04) 50%, rgba(255, 255, 255, 0.02) 55%, transparent 60%),
+        repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255, 255, 255, 0.015) 20px, rgba(255, 255, 255, 0.015) 22px),
+        repeating-linear-gradient(-45deg, transparent, transparent 20px, rgba(255, 255, 255, 0.015) 20px, rgba(255, 255, 255, 0.015) 22px);
+    background-size: 100px 100px, 100px 100px, 40px 40px, 40px 40px;
+    background-position: 0 0, 50px 50px, 0 0, 20px 20px;
+    pointer-events: none;
+    z-index: 1;
+    animation: textureShift 8s ease-in-out infinite;
+}
+
+.App.light-mode::before {
+    background-image: 
+        linear-gradient(45deg, transparent 40%, rgba(0, 0, 0, 0.015) 45%, rgba(0, 0, 0, 0.03) 50%, rgba(0, 0, 0, 0.015) 55%, transparent 60%),
+        linear-gradient(-45deg, transparent 40%, rgba(0, 0, 0, 0.015) 45%, rgba(0, 0, 0, 0.03) 50%, rgba(0, 0, 0, 0.015) 55%, transparent 60%),
+        repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(0, 0, 0, 0.008) 20px, rgba(0, 0, 0, 0.008) 22px),
+        repeating-linear-gradient(-45deg, transparent, transparent 20px, rgba(0, 0, 0, 0.008) 20px, rgba(0, 0, 0, 0.008) 22px);
+}
+
+/* Glowing Edge Lines */
+.App::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        linear-gradient(90deg, transparent 0%, rgba(255, 102, 0, 0.08) 2%, transparent 4%),
+        linear-gradient(180deg, transparent 0%, rgba(255, 102, 0, 0.08) 2%, transparent 4%),
+        linear-gradient(270deg, transparent 0%, rgba(255, 102, 0, 0.08) 2%, transparent 4%),
+        linear-gradient(0deg, transparent 0%, rgba(255, 102, 0, 0.08) 2%, transparent 4%);
+    background-size: 200px 2px, 2px 200px, 200px 2px, 2px 200px;
+    background-position: 
+        0 0, 
+        0 0, 
+        0 calc(100% - 2px), 
+        calc(100% - 2px) 0;
+    pointer-events: none;
+    z-index: 2;
+    animation: edgeGlow 6s ease-in-out infinite;
+}
+
+.App.light-mode::after {
+    background: 
+        linear-gradient(90deg, transparent 0%, rgba(0, 123, 255, 0.08) 2%, transparent 4%),
+        linear-gradient(180deg, transparent 0%, rgba(0, 123, 255, 0.08) 2%, transparent 4%),
+        linear-gradient(270deg, transparent 0%, rgba(0, 123, 255, 0.08) 2%, transparent 4%),
+        linear-gradient(0deg, transparent 0%, rgba(0, 123, 255, 0.08) 2%, transparent 4%);
+}
+
+@keyframes textureShift {
+    0%, 100% {
+        background-position: 
+            0 0, 
+            50px 50px, 
+            0 0, 
+            20px 20px;
+        opacity: 0.6;
+    }
+    25% {
+        background-position: 
+            25px 25px, 
+            75px 75px, 
+            10px 10px, 
+            30px 30px;
+        opacity: 0.8;
+    }
+    50% {
+        background-position: 
+            50px 50px, 
+            0 0, 
+            20px 20px, 
+            0 0;
+        opacity: 0.7;
+    }
+    75% {
+        background-position: 
+            75px 75px, 
+            25px 25px, 
+            30px 30px, 
+            10px 10px;
+        opacity: 0.8;
+    }
+}
+
+@keyframes edgeGlow {
+    0%, 100% {
+        opacity: 0.2;
+        background-position: 
+            0 0, 
+            0 0, 
+            0 calc(100% - 2px), 
+            calc(100% - 2px) 0;
+    }
+    25% {
+        opacity: 0.5;
+        background-position: 
+            50px 0, 
+            0 50px, 
+            50px calc(100% - 2px), 
+            calc(100% - 2px) 50px;
+    }
+    50% {
+        opacity: 0.3;
+        background-position: 
+            100px 0, 
+            0 100px, 
+            100px calc(100% - 2px), 
+            calc(100% - 2px) 100px;
+    }
+    75% {
+        opacity: 0.6;
+        background-position: 
+            150px 0, 
+            0 150px, 
+            150px calc(100% - 2px), 
+            calc(100% - 2px) 150px;
+    }
 }
 
 @keyframes stripeShift {
@@ -56,23 +340,24 @@
     background:
         radial-gradient(
             ellipse at 15% 20%,
-            rgba(255, 255, 255, 0.03) 0%,
+            rgba(255, 255, 255, 0.02) 0%,
             transparent 40%
         ),
         radial-gradient(
             ellipse at 85% 80%,
-            rgba(255, 255, 255, 0.04) 0%,
+            rgba(255, 255, 255, 0.03) 0%,
             transparent 50%
         ),
         linear-gradient(
             45deg,
             transparent 30%,
-            rgba(255, 255, 255, 0.02) 45%,
-            rgba(255, 255, 255, 0.05) 50%,
-            rgba(255, 255, 255, 0.02) 55%,
+            rgba(255, 255, 255, 0.015) 45%,
+            rgba(255, 255, 255, 0.03) 50%,
+            rgba(255, 255, 255, 0.015) 55%,
             transparent 70%
         );
     pointer-events: none;
+    z-index: 3;
     animation: subtleWave 12s ease-in-out infinite reverse;
 }
 
@@ -80,15 +365,15 @@
     0%,
     100% {
         transform: translateY(0px) scale(1) rotate(0deg);
-        opacity: 0.8;
+        opacity: 0.6;
     }
     33% {
         transform: translateY(-30px) scale(1.05) rotate(1deg);
-        opacity: 0.6;
+        opacity: 0.4;
     }
     66% {
         transform: translateY(20px) scale(0.95) rotate(-1deg);
-        opacity: 1;
+        opacity: 0.8;
     }
 }
 

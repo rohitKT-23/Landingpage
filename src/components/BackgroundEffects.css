@@ -7,6 +7,7 @@
     z-index: 1;
     pointer-events: none;
     overflow: hidden;
+    animation: fadeIn 2s ease-out 0.5s both;
 }
 
 /* Animated wave layer */
@@ -16,6 +17,10 @@
     left: 0;
     right: 0;
     bottom: 0;
+    animation: subtleWave 12s ease-in-out infinite reverse;
+}
+
+.dark-mode .wave-layer {
     background:
         radial-gradient(
             ellipse at 15% 20%,
@@ -35,7 +40,28 @@
             rgba(255, 255, 255, 0.02) 55%,
             transparent 70%
         );
-    animation: subtleWave 12s ease-in-out infinite reverse;
+}
+
+.light-mode .wave-layer {
+    background:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(255, 102, 0, 0.02) 0%,
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 85% 80%,
+            rgba(255, 102, 0, 0.03) 0%,
+            transparent 50%
+        ),
+        linear-gradient(
+            45deg,
+            transparent 30%,
+            rgba(255, 102, 0, 0.01) 45%,
+            rgba(255, 102, 0, 0.03) 50%,
+            rgba(255, 102, 0, 0.01) 55%,
+            transparent 70%
+        );
 }
 
 @keyframes subtleWave {
@@ -66,7 +92,7 @@
         rgba(255, 107, 53, 0.3) 80%,
         transparent 100%
     );
-    animation: accentFlow 8s ease-in-out infinite;
+    animation: accentFlow 8s ease-in-out infinite, fadeIn 1s ease-out 2s both;
 }
 
 .accent-line-1 {
@@ -118,7 +144,7 @@
     height: 3px;
     background: rgba(255, 107, 53, 0.6);
     border-radius: 50%;
-    animation: particleFloat 15s ease-in-out infinite;
+    animation: particleFloat 15s ease-in-out infinite, fadeInScale 1s ease-out 1.5s both;
     box-shadow: 0 0 10px rgba(255, 107, 53, 0.4);
 }
 
@@ -213,10 +239,10 @@
     position: fixed;
     left: 0;
     right: 0;
-    bottom: 40px;
+    bottom: 24px; /* move lower to avoid overlapping hero buttons */
     display: flex;
     justify-content: center;
-    z-index: 10;
+    z-index: 8;
     pointer-events: auto;
 }
 

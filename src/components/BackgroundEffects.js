@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import "./BackgroundEffects.css";
 
-const BackgroundEffects = () => {
+const BackgroundEffects = ({ isDarkMode }) => {
   const [mouse, setMouse] = useState({ x: 50, y: 50 });
   const overlayRef = useRef(null);
 
@@ -16,7 +16,7 @@ const BackgroundEffects = () => {
   }, []);
 
   return (
-    <div className="background-effects">
+    <div className={`background-effects ${isDarkMode ? 'dark' : 'light'}`}>
       {/* Animated wave layer */}
       <div className="wave-layer"></div>
 
@@ -32,18 +32,17 @@ const BackgroundEffects = () => {
       <div className="ambient-particle"></div>
 
       {/* Subtle network glow - reduced */}
-      <div className="cta-bottom-container">
-        <button className="cta-bottom-btn">Contact Us</button>
-      </div>
 
       {/* Cursor-following subtle overlay */}
-      <div
-        ref={overlayRef}
-        className="cursor-gradient-overlay"
-        style={{
-          background: `radial-gradient(circle at ${mouse.x}% ${mouse.y}%, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.04) 30%, transparent 60%)`,
-        }}
-      ></div>
+              <div
+          ref={overlayRef}
+          className="cursor-gradient-overlay"
+          style={{
+            background: isDarkMode 
+              ? `radial-gradient(circle at ${mouse.x}% ${mouse.y}%, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.04) 30%, transparent 60%)`
+              : `radial-gradient(circle at ${mouse.x}% ${mouse.y}%, rgba(255,102,0,0.05) 0%, rgba(255,102,0,0.02) 30%, transparent 60%)`,
+          }}
+        ></div>
     </div>
   );
 };

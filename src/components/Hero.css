@@ -1,10 +1,24 @@
 .hero {
-    min-height: 100vh;
+    min-height: 90vh;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
     position: relative;
-    padding-top: 80px;
+    padding-top: 110px; /* below header and closer to top */
+    padding-bottom: 40px; /* avoid overlap with bottom elements */
+    z-index: 20; /* ensure above decorative layers */
+    animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .hero-container {
@@ -25,10 +39,31 @@
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 2rem;
-    background: rgba(0, 0, 0, 0.7);
     border-radius: 20px;
     padding: 0.5rem 1rem;
     border: 1px solid rgba(255, 102, 0, 0.3);
+    animation: slideInFromTop 0.8s ease-out 0.6s both;
+}
+
+@keyframes slideInFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dark-mode .beta-tag {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.light-mode .beta-tag {
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 102, 0, 0.4);
 }
 
 .beta-text {
@@ -42,24 +77,51 @@
 }
 
 .web3-text {
-    color: #fff;
     font-size: 0.8rem;
     font-weight: 500;
     white-space: nowrap;
 }
 
-.hero-title {
-    font-size: 4.5rem;
-    font-weight: 600;
-    line-height: 1.2;
-    margin-bottom: 2rem;
+.dark-mode .web3-text {
     color: #fff;
+}
+
+.light-mode .web3-text {
+    color: #2d3748;
+}
+
+.hero-title {
+    font-size: 3.2rem;
+    font-weight: 600;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
     text-shadow: 0 0 30px rgba(255, 102, 0, 0.5);
+    animation: fadeInScale 1s ease-out 0.9s both;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.dark-mode .hero-title {
+    color: #fff;
+}
+
+.light-mode .hero-title {
+    color: #1a1a2e;
+    text-shadow: 0 0 30px rgba(255, 102, 0, 0.3);
 }
 
 .title-line {
     display: block;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
 }
 
 .highlighted-text {
@@ -90,15 +152,24 @@
 }
 
 .hero-description {
-    font-size: 1.3rem;
-    line-height: 1.6;
-    color: #ccc;
-    margin-bottom: 3rem;
-    max-width: 700px;
+    font-size: 1.1rem;
+    line-height: 1.55;
+    margin-bottom: 2rem;
+    max-width: 680px;
     margin-left: auto;
     margin-right: auto;
     padding: 0 1rem;
+    animation: fadeInUp 1s ease-out 1.2s both;
+}
+
+.dark-mode .hero-description {
+    color: #ccc;
     text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.light-mode .hero-description {
+    color: #4a5568;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .hero-buttons {
@@ -108,58 +179,124 @@
     align-items: center;
     flex-wrap: wrap;
     margin-top: 2rem;
+    animation: fadeInUp 1s ease-out 1.5s both;
 }
 
 .apply-beta-btn {
-    background: #fff;
-    color: #000;
     border: none;
-    padding: 1rem 2rem;
-    border-radius: 30px;
+    padding: 0.8rem 1.6rem;
+    border-radius: 28px;
     font-weight: 700;
-    font-size: 1rem;
+    font-size: 0.95rem;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
     position: relative;
     overflow: hidden;
     white-space: nowrap;
-    min-width: 160px;
+    min-width: 150px;
+    animation: slideInFromLeft 0.8s ease-out 1.8s both;
+}
+
+@keyframes slideInFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.dark-mode .apply-beta-btn {
+    background: #fff;
+    color: #000;
+    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+}
+
+.light-mode .apply-beta-btn {
+    background: linear-gradient(135deg, #ff6600, #ff8533);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(255, 102, 0, 0.3);
 }
 
 .apply-beta-btn:hover {
     transform: translateY(-3px);
+}
+
+.dark-mode .apply-beta-btn:hover {
     box-shadow: 0 6px 25px rgba(255, 255, 255, 0.3);
     background: #f0f0f0;
 }
 
+.light-mode .apply-beta-btn:hover {
+    box-shadow: 0 8px 30px rgba(255, 102, 0, 0.4);
+    background: linear-gradient(135deg, #ff8533, #ff6600);
+}
+
 .learn-more-btn {
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    padding: 1rem 2rem;
-    border-radius: 30px;
+    padding: 0.8rem 1.6rem;
+    border-radius: 28px;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 0.95rem;
     cursor: pointer;
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
     white-space: nowrap;
     backdrop-filter: blur(10px);
-    min-width: 160px;
+    min-width: 150px;
+    animation: slideInFromRight 0.8s ease-out 2.1s both;
+}
+
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.dark-mode .learn-more-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.light-mode .learn-more-btn {
+    background: rgba(255, 255, 255, 0.9);
+    color: #2d3748;
+    border: 2px solid rgba(255, 102, 0, 0.3);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
 .learn-more-btn:hover {
+    transform: translateY(-3px);
+}
+
+.dark-mode .learn-more-btn:hover {
     background: rgba(255, 255, 255, 0.2);
     border-color: rgba(255, 255, 255, 0.5);
-    transform: translateY(-3px);
     box-shadow: 0 6px 25px rgba(255, 255, 255, 0.2);
 }
 
+.light-mode .learn-more-btn:hover {
+    background: rgba(255, 255, 255, 1);
+    border-color: rgba(255, 102, 0, 0.6);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
 @media (max-width: 768px) {
+    .hero {
+        padding-top: 120px;
+        min-height: 80vh;
+    }
+
     .hero-title {
-        font-size: 2.8rem;
+        font-size: 2.4rem;
         line-height: 1.1;
     }
 
@@ -169,7 +306,7 @@
     }
 
     .hero-description {
-        font-size: 1.1rem;
+        font-size: 1rem;
         padding: 0 0.5rem;
     }
 
@@ -181,17 +318,17 @@
     .apply-beta-btn,
     .learn-more-btn {
         width: 100%;
-        max-width: 300px;
+        max-width: 280px;
     }
 }
 
 @media (max-width: 480px) {
     .hero-title {
-        font-size: 2.2rem;
+        font-size: 2rem;
     }
 
     .hero-description {
-        font-size: 1rem;
+        font-size: 0.95rem;
     }
 
     .beta-tag {

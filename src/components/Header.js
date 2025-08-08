@@ -1,13 +1,13 @@
 import React from "react";
 import "./Header.css";
 
-const Header = () => {
+const Header = ({ isDarkMode, onThemeToggle }) => {
   return (
-    <header className="header">
+    <header className={`header ${isDarkMode ? 'dark' : 'light'}`}>
       <div className="header-container">
         <div className="logo">
           <img src="/favicon.svg" alt="BMA Logo" className="logo-icon" />
-          <span className="logo-text">BMA.</span>
+          <span className="logo-text">BMA</span>
         </div>
 
         <nav className="nav">
@@ -31,7 +31,16 @@ const Header = () => {
           </a>
         </nav>
 
-        <button className="join-beta-btn">Get Started</button>
+        <div className="header-actions">
+          <button 
+            className="theme-toggle-btn"
+            onClick={onThemeToggle}
+            title={isDarkMode ? "Switch to Light Mode" : "Switch to Dark Mode"}
+          >
+            {isDarkMode ? "☀️" : "🌙"}
+          </button>
+          <button className="join-beta-btn">Get Started</button>
+        </div>
       </div>
     </header>
   );
